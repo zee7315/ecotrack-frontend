@@ -1,0 +1,102 @@
+import './App.css';
+import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import ProjectCard from './components/ProjectCard';
+import Footer from './components/Footer';
+import ProjectList from './components/ProjectList';
+import ProjectDetail from './components/ProjectDetail';
+import Features from './components/Features';    // Add this import
+import Contact from './components/Contact';      // Add this import
+
+function App() {
+  // State for project logs using useState hook
+  const [projects, setProjects] = useState([
+    { id: 1, title: 'Carbon Footprint Dashboard', status: 'In Progress', description: 'Track daily carbon emissions' },
+    { id: 2, title: 'Eco Challenge Platform', status: 'Completed', description: 'Community sustainability challenges' },
+    { id: 3, title: 'Green Rewards System', status: 'Planning', description: 'Reward users for eco-friendly actions' },
+    { id: 4, title: 'Environmental Analytics', status: 'In Progress', description: 'Data visualization for impact metrics' }
+  ]);
+
+  // Function to update project status
+  const updateProjectStatus = (projectId, newStatus) => {
+    setProjects(prevProjects => 
+      prevProjects.map(project => 
+        project.id === projectId 
+          ? { ...project, status: newStatus } 
+          : project
+      )
+    );
+  };
+
+  return (
+    <Router>
+      <div className="App">
+        <Header title="EcoTrack" />
+        <main>
+          {/* Define Routes for SPA navigation */}
+          <Routes>
+            {/* Home route with project list */}
+            <Route path="/" element={
+              <>
+                <section className="hero">
+                  <article>
+                    <h1>Welcome to <span>EcoTrack</span></h1>
+                    <p>Track your environmental impact and take action toward a greener planet.</p>
+                  </article>
+                </section>
+
+                <section className="intro">
+                  <article>
+                    <h2>Why Choose EcoTrack?</h2>
+                    <p>EcoTrack helps users monitor their carbon footprint and develop sustainable habits.</p>
+                  </article>
+                </section>
+
+                {/* Project List Component */}
+                <ProjectList 
+                  projects={projects} 
+                  onUpdateStatus={updateProjectStatus} 
+                />
+
+                <ProjectCard 
+                  title="Environmental Awareness System"
+                  problem="Many individuals are unaware of how their daily activities contribute to environmental degradation."
+                  goal="Empower individuals to understand their environmental footprint and take action toward sustainability."
+                  features={[
+                    "🌿 Personal Carbon Footprint Tracker",
+                    "📊 Eco-Friendly Progress Dashboard",
+                    "💡 Sustainable Tips & Reminders",
+                    "🌍 Community Challenges & Achievements",
+                    "🏆 Rewards System for Green Actions"
+                  ]}
+                />
+              </>
+            } />
+            
+            {/* Detail view route */}
+            <Route path="/project/:id" element={<ProjectDetail projects={projects} />} />
+            
+            {/* ADD THESE THREE NEW ROUTES */}
+            {/* Projects page (dedicated projects view) */}
+            <Route path="/projects" element={
+              <ProjectList 
+                projects={projects} 
+                onUpdateStatus={updateProjectStatus} 
+              />
+            } />
+            
+            {/* Features page */}
+            <Route path="/features" element={<Features />} />
+            
+            {/* Contact page */}
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
+        <Footer designer="Josh Zechariah" />
+      </div>
+    </Router>
+  );
+}
+
+export default App;
